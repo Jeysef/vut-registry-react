@@ -19,49 +19,57 @@ const components = [
     name: "Container",
     description: "A wrapper component that provides consistent max-width and padding.",
     icon: RectangleHorizontal,
-    status: "stable"
+    status: "stable",
+    slug: "container"
   },
   {
     name: "Grid",
     description: "CSS Grid-based layout system for complex page structures.",
     icon: Grid3X3,
-    status: "stable"
+    status: "stable",
+    slug: "grid"
   },
   {
     name: "Stack",
     description: "Vertical and horizontal stack layouts with consistent spacing.",
     icon: LayoutTemplate,
-    status: "stable"
+    status: "stable",
+    slug: "stack"
   },
   {
     name: "Splitter",
     description: "Resizable panel layouts for split-view interfaces.",
     icon: MoveHorizontal,
-    status: "stable"
+    status: "stable",
+    slug: "splitter"
   },
   {
     name: "Resizable",
     description: "Resizable container panels with draggable handles.",
     icon: Maximize,
-    status: "stable"
+    status: "stable",
+    slug: "resizable"
   },
   {
     name: "Aspect Ratio",
     description: "Maintains consistent aspect ratios for media content.",
     icon: RectangleHorizontal,
-    status: "stable"
+    status: "stable",
+    slug: "aspect-ratio"
   },
   {
     name: "Scroll Area",
     description: "Custom scrollable container with styled scrollbars.",
     icon: ScrollText,
-    status: "stable"
+    status: "stable",
+    slug: "scroll-area"
   },
   {
     name: "Separator",
     description: "Visual divider lines for separating content sections.",
     icon: Minus,
-    status: "stable"
+    status: "stable",
+    slug: "separator"
   }
 ];
 
@@ -115,10 +123,13 @@ export default function LayoutComponentsPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link 
+                      href={`/components/ui/${component.slug}`}
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full"
+                    >
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );

@@ -19,18 +19,18 @@ import {
 } from "lucide-react";
 
 const components = [
-  { name: "Button", description: "Primary action component with multiple variants and sizes.", icon: MousePointerClick, status: "stable" },
-  { name: "Input", description: "Text input field for collecting user data.", icon: TextCursorInput, status: "stable" },
-  { name: "Textarea", description: "Multi-line text input for longer content.", icon: TextCursorInput, status: "stable" },
-  { name: "Select", description: "Dropdown selection from a list of options.", icon: ListFilter, status: "stable" },
-  { name: "Checkbox", description: "Binary selection control for multiple options.", icon: CheckSquare, status: "stable" },
-  { name: "Radio Group", description: "Single selection from multiple options.", icon: CircleDot, status: "stable" },
-  { name: "Switch", description: "Toggle control for binary on/off states.", icon: ToggleLeft, status: "stable" },
-  { name: "Slider", description: "Range input for selecting numeric values.", icon: SlidersHorizontal, status: "stable" },
-  { name: "Combobox", description: "Searchable dropdown with autocomplete.", icon: ListFilter, status: "stable" },
-  { name: "Label", description: "Form field labels with proper accessibility.", icon: Tag, status: "stable" },
-  { name: "Field", description: "Form field wrapper with error states.", icon: FormInput, status: "stable" },
-  { name: "Input Group", description: "Combine inputs with buttons or addons.", icon: Layers, status: "stable" }
+  { name: "Button", description: "Primary action component with multiple variants and sizes.", icon: MousePointerClick, status: "stable", slug: "button" },
+  { name: "Input", description: "Text input field for collecting user data.", icon: TextCursorInput, status: "stable", slug: "input" },
+  { name: "Textarea", description: "Multi-line text input for longer content.", icon: TextCursorInput, status: "stable", slug: "textarea" },
+  { name: "Select", description: "Dropdown selection from a list of options.", icon: ListFilter, status: "stable", slug: "select" },
+  { name: "Checkbox", description: "Binary selection control for multiple options.", icon: CheckSquare, status: "stable", slug: "checkbox" },
+  { name: "Radio Group", description: "Single selection from multiple options.", icon: CircleDot, status: "stable", slug: "radio-group" },
+  { name: "Switch", description: "Toggle control for binary on/off states.", icon: ToggleLeft, status: "stable", slug: "switch" },
+  { name: "Slider", description: "Range input for selecting numeric values.", icon: SlidersHorizontal, status: "stable", slug: "slider" },
+  { name: "Combobox", description: "Searchable dropdown with autocomplete.", icon: ListFilter, status: "stable", slug: "combobox" },
+  { name: "Label", description: "Form field labels with proper accessibility.", icon: Tag, status: "stable", slug: "label" },
+  { name: "Field", description: "Form field wrapper with error states.", icon: FormInput, status: "stable", slug: "field" },
+  { name: "Input Group", description: "Combine inputs with buttons or addons.", icon: Layers, status: "stable", slug: "input-group" }
 ];
 
 export default function FormsPage() {
@@ -77,10 +77,10 @@ export default function FormsPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );

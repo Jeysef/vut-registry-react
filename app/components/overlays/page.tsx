@@ -16,13 +16,13 @@ import {
 } from "lucide-react";
 
 const components = [
-  { name: "Dialog", description: "Modal window for focused interactions and alerts.", icon: MessageSquareWarning, status: "stable" },
-  { name: "Alert Dialog", description: "Interruptive modal requiring user confirmation.", icon: AlertTriangle, status: "stable" },
-  { name: "Drawer", description: "Side panel that slides in from screen edges.", icon: PanelRight, status: "stable" },
-  { name: "Sheet", description: "Bottom sheet for mobile-first interactions.", icon: SquareStack, status: "stable" },
-  { name: "Popover", description: "Floating content anchored to a trigger element.", icon: Popcorn, status: "stable" },
-  { name: "Tooltip", description: "Contextual information on hover.", icon: MousePointer2, status: "stable" },
-  { name: "Hover Card", description: "Preview content on hover with rich media.", icon: Mail, status: "stable" }
+  { name: "Dialog", description: "Modal window for focused interactions and alerts.", icon: MessageSquareWarning, status: "stable", slug: "dialog" },
+  { name: "Alert Dialog", description: "Interruptive modal requiring user confirmation.", icon: AlertTriangle, status: "stable", slug: "alert-dialog" },
+  { name: "Drawer", description: "Side panel that slides in from screen edges.", icon: PanelRight, status: "stable", slug: "drawer" },
+  { name: "Sheet", description: "Bottom sheet for mobile-first interactions.", icon: SquareStack, status: "stable", slug: "sheet" },
+  { name: "Popover", description: "Floating content anchored to a trigger element.", icon: Popcorn, status: "stable", slug: "popover" },
+  { name: "Tooltip", description: "Contextual information on hover.", icon: MousePointer2, status: "stable", slug: "tooltip" },
+  { name: "Hover Card", description: "Preview content on hover with rich media.", icon: Mail, status: "stable", slug: "hover-card" }
 ];
 
 export default function OverlaysPage() {
@@ -69,10 +69,10 @@ export default function OverlaysPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );

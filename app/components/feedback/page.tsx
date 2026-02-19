@@ -14,12 +14,12 @@ import {
 } from "lucide-react";
 
 const components = [
-  { name: "Progress", description: "Linear progress indicator for loading states.", icon: Activity, status: "stable" },
-  { name: "Slider", description: "Range input with visual feedback.", icon: SlidersHorizontal, status: "stable" },
-  { name: "Spinner", description: "Loading spinner for async operations.", icon: Loader2, status: "stable" },
-  { name: "Skeleton", description: "Placeholder loading state for content.", icon: Activity, status: "stable" },
-  { name: "Alert", description: "Contextual notification messages.", icon: AlertCircle, status: "stable" },
-  { name: "Sonner", description: "Toast notifications for user feedback.", icon: Bell, status: "stable" }
+  { name: "Progress", description: "Linear progress indicator for loading states.", icon: Activity, status: "stable", slug: "progress" },
+  { name: "Slider", description: "Range input with visual feedback.", icon: SlidersHorizontal, status: "stable", slug: "slider" },
+  { name: "Spinner", description: "Loading spinner for async operations.", icon: Loader2, status: "stable", slug: "spinner" },
+  { name: "Skeleton", description: "Placeholder loading state for content.", icon: Activity, status: "stable", slug: "skeleton" },
+  { name: "Alert", description: "Contextual notification messages.", icon: AlertCircle, status: "stable", slug: "alert" },
+  { name: "Sonner", description: "Toast notifications for user feedback.", icon: Bell, status: "stable", slug: "sonner" }
 ];
 
 export default function FeedbackPage() {
@@ -66,10 +66,10 @@ export default function FeedbackPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );

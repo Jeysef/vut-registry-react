@@ -19,16 +19,16 @@ import {
 } from "lucide-react";
 
 const components = [
-  { name: "Card", description: "Content container with header, body, and footer sections.", icon: RectangleVertical, status: "stable" },
-  { name: "Table", description: "Data table with sorting and selection capabilities.", icon: Table2, status: "stable" },
-  { name: "Avatar", description: "User profile image with fallback initials.", icon: UserSquare, status: "stable" },
-  { name: "Badge", description: "Status indicators and labels.", icon: Tag, status: "stable" },
-  { name: "Calendar", description: "Date picker and calendar views.", icon: CalendarDays, status: "stable" },
-  { name: "Carousel", description: "Image and content slider.", icon: Images, status: "stable" },
-  { name: "Chart", description: "Data visualization components.", icon: BarChart3, status: "stable" },
-  { name: "Collapsible", description: "Expandable and collapsible content sections.", icon: PanelTop, status: "stable" },
-  { name: "Accordion", description: "Vertically stacked collapsible panels.", icon: ListCollapse, status: "stable" },
-  { name: "Tabs", description: "Tabbed interface for organizing content.", icon: Columns, status: "stable" }
+  { name: "Card", description: "Content container with header, body, and footer sections.", icon: RectangleVertical, status: "stable", slug: "card" },
+  { name: "Table", description: "Data table with sorting and selection capabilities.", icon: Table2, status: "stable", slug: "table" },
+  { name: "Avatar", description: "User profile image with fallback initials.", icon: UserSquare, status: "stable", slug: "avatar" },
+  { name: "Badge", description: "Status indicators and labels.", icon: Tag, status: "stable", slug: "badge" },
+  { name: "Calendar", description: "Date picker and calendar views.", icon: CalendarDays, status: "stable", slug: "calendar" },
+  { name: "Carousel", description: "Image and content slider.", icon: Images, status: "stable", slug: "carousel" },
+  { name: "Chart", description: "Data visualization components.", icon: BarChart3, status: "stable", slug: "chart" },
+  { name: "Collapsible", description: "Expandable and collapsible content sections.", icon: PanelTop, status: "stable", slug: "collapsible" },
+  { name: "Accordion", description: "Vertically stacked collapsible panels.", icon: ListCollapse, status: "stable", slug: "accordion" },
+  { name: "Tabs", description: "Tabbed interface for organizing content.", icon: Columns, status: "stable", slug: "tabs" }
 ];
 
 export default function DataDisplayPage() {
@@ -75,10 +75,10 @@ export default function DataDisplayPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );

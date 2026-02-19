@@ -9,11 +9,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/vut/ui/select";
+import { Switch } from "@/registry/vut/ui/switch";
+import { Logo } from "@/registry/vut/ui/logo";
 import { useFaculty, faculties } from "@/lib/vut-context";
+import { useTheme } from "next-themes";
 import type { FacultyId } from "@/lib/faculty-config";
+import { Sun, Moon } from "lucide-react";
 
 export function Header() {
   const { faculty, setFaculty } = useFaculty();
+  const { theme, setTheme } = useTheme();
   const facultyList = Object.values(faculties);
 
   return (
@@ -21,9 +26,9 @@ export function Header() {
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
-            <div className="w-10 h-10 bg-white flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#E4002B] flex items-center justify-center">
               <svg viewBox="0 0 80 80" className="w-8 h-8">
-                <path fill="#E4002B" d="M67 32H53a5.9 5.9 0 0 0-6 5.7V69h-9V24H13v-9h25v9h29v8z"/>
+                <path fill="white" d="M67 32H53a5.9 5.9 0 0 0-6 5.7V69h-9V24H13v-9h25v9h29v8z"/>
               </svg>
             </div>
             <div className="hidden sm:block">
@@ -31,27 +36,49 @@ export function Header() {
             </div>
           </Link>
           
-          <Select
-            value={faculty}
-            onValueChange={(value) => setFaculty(value as FacultyId)}
-          >
-            <SelectTrigger className="w-[140px] bg-white text-foreground border-none focus:ring-2 focus:ring-white/50">
-              <SelectValue placeholder="Select Faculty" />
-            </SelectTrigger>
-            <SelectContent>
-              {facultyList.map((f) => (
-                <SelectItem key={f.id} value={f.id}>
+          <div className="flex items-center gap-4">
+            {/* Theme Toggle */}
+            <div className="flex items-center gap-2">
+              <Sun className="size-4 text-white" />
+              <Switch
+                checked={theme === "dark"}
+                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+                className="data-[state=checked]:bg-white data-[state=unchecked]:bg-white/30"
+              />
+              <Moon className="size-4 text-white" />
+            </div>
+
+            {/* Faculty Select */}
+            <Select
+              value={faculty}
+              onValueChange={(value) => setFaculty(value as FacultyId)}
+            >
+              <SelectTrigger className="w-[180px] bg-white text-foreground border-none focus:ring-2 focus:ring-white/50">
+                <SelectValue placeholder="Select Faculty">
                   <div className="flex items-center gap-2">
-                    <div
-                      className="w-3 h-3 rounded-none"
-                      style={{ backgroundColor: f.color }}
-                    />
-                    <span className="font-bold uppercase tracking-wide text-xs">{f.abbr}</span>
+                    <div className="bg-white p-1">
+                      <Logo faculty={faculty} size="sm" />
+                    </div>
+                    <span className="font-bold uppercase tracking-wide text-xs">
+                      {faculties[faculty]?.abbr}
+                    </span>
                   </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {facultyList.map((f) => (
+                  <SelectItem key={f.id} value={f.id}>
+                    <div className="flex items-center gap-2">
+                      <div className="bg-white p-1">
+                        <Logo faculty={f.id as FacultyId} size="sm" />
+                      </div>
+                      <span className="font-bold uppercase tracking-wide text-xs">{f.abbr}</span>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </Container>
     </header>

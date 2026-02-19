@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { vafle } from "@/lib/fonts";
 import { VutProvider } from "@/lib/vut-context";
 
@@ -17,9 +18,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${vafle.variable}`}>
+    <html lang="en" className={`${inter.variable} ${vafle.variable}`} suppressHydrationWarning>
       <body className="antialiased">
-        <VutProvider>{children}</VutProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <VutProvider>{children}</VutProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -16,14 +16,14 @@ import {
 } from "lucide-react";
 
 const components = [
-  { name: "Tabs", description: "Tabbed interface for organizing content into sections.", icon: Columns, status: "stable" },
-  { name: "Accordion", description: "Vertically stacked collapsible panels.", icon: ListCollapse, status: "stable" },
-  { name: "Breadcrumb", description: "Navigation path showing current location.", icon: GitBranch, status: "stable" },
-  { name: "Pagination", description: "Page navigation for large datasets.", icon: ChevronsLeftRight, status: "stable" },
-  { name: "Navigation Menu", description: "Complex navigation with nested menus.", icon: Menu, status: "stable" },
-  { name: "Menubar", description: "Application menu bar with dropdowns.", icon: List, status: "stable" },
-  { name: "Dropdown Menu", description: "Contextual menu with actions.", icon: MoreVertical, status: "stable" },
-  { name: "Context Menu", description: "Right-click context menu.", icon: MoreVertical, status: "stable" }
+  { name: "Tabs", description: "Tabbed interface for organizing content into sections.", icon: Columns, status: "stable", slug: "tabs" },
+  { name: "Accordion", description: "Vertically stacked collapsible panels.", icon: ListCollapse, status: "stable", slug: "accordion" },
+  { name: "Breadcrumb", description: "Navigation path showing current location.", icon: GitBranch, status: "stable", slug: "breadcrumb" },
+  { name: "Pagination", description: "Page navigation for large datasets.", icon: ChevronsLeftRight, status: "stable", slug: "pagination" },
+  { name: "Navigation Menu", description: "Complex navigation with nested menus.", icon: Menu, status: "stable", slug: "navigation-menu" },
+  { name: "Menubar", description: "Application menu bar with dropdowns.", icon: List, status: "stable", slug: "menubar" },
+  { name: "Dropdown Menu", description: "Contextual menu with actions.", icon: MoreVertical, status: "stable", slug: "dropdown-menu" },
+  { name: "Context Menu", description: "Right-click context menu.", icon: MoreVertical, status: "stable", slug: "context-menu" }
 ];
 
 export default function NavigationPage() {
@@ -70,10 +70,10 @@ export default function NavigationPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
                       View Component
                       <ArrowRight className="ml-2 size-4" />
-                    </button>
+                    </Link>
                   </CardContent>
                 </Card>
               );
