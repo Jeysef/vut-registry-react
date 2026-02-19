@@ -8,41 +8,10 @@ import { Button } from "@/registry/vut/ui/button"
 import { Badge } from "@/registry/vut/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/vut/ui/tabs"
 import { Check, Copy } from "lucide-react"
+import { ComponentPreview } from "@/components/component-preview"
 
 interface ComponentShowcaseProps {
   component: ComponentMeta
-}
-
-// Live component preview wrapper
-function LivePreview({ 
-  componentName 
-}: { 
-  componentName: string 
-}) {
-  const [error] = useState<string | null>(null)
-
-  // In a real implementation, this would use dynamic imports
-  // For now, we'll render a placeholder message
-  return (
-    <div className="border-2 border-border bg-background p-8 min-h-[200px] flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <div className="w-16 h-16 bg-muted mx-auto flex items-center justify-center">
-          <span className="text-2xl font-bold uppercase tracking-wide text-muted-foreground">
-            {componentName.charAt(0)}
-          </span>
-        </div>
-        <p className="text-muted-foreground font-bold uppercase tracking-wide text-sm">
-          Live Preview Coming Soon
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Component: {componentName}
-        </p>
-        {error && (
-          <p className="text-xs text-destructive">{error}</p>
-        )}
-      </div>
-    </div>
-  )
 }
 
 // Code block with copy button
@@ -151,7 +120,7 @@ function VariantSelector({
 }
 
 // Example showcase
-function ExampleShowcase({ example, componentName }: { example: ComponentExample; componentName: string }) {
+function ExampleShowcase({ example, componentSlug }: { example: ComponentExample; componentSlug: string }) {
   return (
     <div className="space-y-4">
       {example.description && (
@@ -171,7 +140,7 @@ function ExampleShowcase({ example, componentName }: { example: ComponentExample
         </TabsList>
         
         <TabsContent value="preview" className="mt-4">
-          <LivePreview componentName={componentName} />
+          <ComponentPreview componentSlug={componentSlug} exampleId={example.id} />
         </TabsContent>
         
         <TabsContent value="code" className="mt-4">
@@ -267,7 +236,7 @@ export function ComponentShowcase({ component }: ComponentShowcaseProps) {
           {component.examples.map((example) => (
             <div key={example.id} className="border-2 border-border p-6">
               <h3 className="text-lg font-bold uppercase tracking-wide mb-4">{example.title}</h3>
-              <ExampleShowcase example={example} componentName={component.name} />
+              <ExampleShowcase example={example} componentSlug={component.slug} />
             </div>
           ))}
         </div>
