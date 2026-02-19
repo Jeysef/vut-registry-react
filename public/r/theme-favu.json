@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-favu",
+  "type": "registry:theme",
+  "title": "FaVU Theme",
+  "description": "Faculty of Fine Arts color theme (pink #E782A9)",
+  "files": [
+    {
+      "path": "registry/vut/theme/theme-favu/theme-favu.ts",
+      "content": "export const theme = {\n  name: \"theme-favu\",\n  cssVars: {\n    light: {\n      primary: \"#E782A9\",\n      ring: \"#E782A9\",\n    },\n    dark: {\n      primary: \"#E782A9\",\n      ring: \"#E782A9\",\n    },\n  },\n}\n\nexport default theme\n",
+      "type": "registry:theme"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-list",
+  "type": "registry:block",
+  "title": "Calendar List",
+  "description": "Vertical list of upcoming events with dates.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/vut/blocks/calendar-list/calendar-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ninterface CalendarEvent {\n  date: string\n  title: string\n  href?: string\n}\n\ninterface CalendarListProps extends React.HTMLAttributes<HTMLElement> {\n  events: CalendarEvent[]\n  maxItems?: number\n}\n\nfunction CalendarList({\n  className,\n  events,\n  maxItems,\n  ...props\n}: CalendarListProps) {\n  const displayedEvents = maxItems ? events.slice(0, maxItems) : events\n\n  return (\n    <section\n      data-slot=\"calendar-list\"\n      className={cn(\"space-y-0\", className)}\n      {...props}\n    >\n      {displayedEvents.map((event, index) => {\n        const dateObj = new Date(event.date)\n        const day = dateObj.getDate()\n        const month = dateObj.toLocaleString(\"cs-CZ\", { month: \"short\" })\n        const year = dateObj.getFullYear()\n\n        const Wrapper = event.href ? \"a\" : \"div\"\n\n        return (\n          <Wrapper\n            key={index}\n            href={event.href}\n            className={cn(\n              \"flex items-center gap-4 py-3 border-b last:border-b-0 transition-colors\",\n              event.href && \"hover:bg-muted/50 cursor-pointer\"\n            )}\n          >\n            <div className=\"flex-shrink-0 w-14 h-14 bg-muted flex flex-col items-center justify-center\">\n              <span className=\"text-xl font-bold\">{day}</span>\n              <span className=\"text-xs uppercase tracking-wide\">{month}</span>\n            </div>\n            <div className=\"flex-1 min-w-0\">\n              <p className=\"font-bold uppercase tracking-wide text-sm line-clamp-2\">\n                {event.title}\n              </p>\n              <p className=\"text-xs text-muted-foreground mt-0.5\">\n                {day}. {month} {year}\n              </p>\n            </div>\n          </Wrapper>\n        )\n      })}\n    </section>\n  )\n}\n\nexport { CalendarList }\nexport type { CalendarListProps, CalendarEvent }\n",
+      "type": "registry:component"
+    }
+  ]
+}

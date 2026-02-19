@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "statistics-bar",
+  "type": "registry:block",
+  "title": "Statistics Bar",
+  "description": "Horizontal statistics display with numbers and labels.",
+  "registryDependencies": [
+    "container",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/vut/blocks/statistics-bar/statistics-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Container } from \"@/registry/vut/blocks/container/container\"\nimport { useFaculty } from \"@/lib/vut-context\"\n\ninterface Stat {\n  value: string\n  label: string\n}\n\ninterface StatisticsBarProps extends React.HTMLAttributes<HTMLElement> {\n  stats: Stat[]\n  variant?: \"default\" | \"primary\"\n}\n\nfunction StatisticsBar({\n  className,\n  stats,\n  variant = \"primary\",\n  ...props\n}: StatisticsBarProps) {\n  const { facultyConfig } = useFaculty()\n\n  return (\n    <section\n      data-slot=\"statistics-bar\"\n      className={cn(\"py-8\", className)}\n      style={variant === \"primary\" ? { backgroundColor: facultyConfig.color } : undefined}\n      {...props}\n    >\n      <Container>\n        <div className=\"grid grid-cols-2 md:grid-cols-4 gap-8\">\n          {stats.map((stat, index) => (\n            <div key={index} className=\"text-center\">\n              <div className={cn(\n                \"text-4xl md:text-5xl font-bold\",\n                variant === \"primary\" ? \"text-white\" : \"text-foreground\"\n              )}>\n                {stat.value}\n              </div>\n              <div className={cn(\n                \"text-sm uppercase tracking-wide mt-1\",\n                variant === \"primary\" ? \"text-white/80\" : \"text-muted-foreground\"\n              )}>\n                {stat.label}\n              </div>\n            </div>\n          ))}\n        </div>\n      </Container>\n    </section>\n  )\n}\n\nexport { StatisticsBar }\nexport type { StatisticsBarProps, Stat }\n",
+      "type": "registry:component"
+    }
+  ]
+}

@@ -1,80 +1,744 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "acme",
-  "homepage": "https://acme.com",
+  "name": "vut",
+  "homepage": "https://vut.cz",
   "items": [
     {
-      "name": "hello-world",
-      "type": "registry:component",
-      "title": "Hello World",
-      "description": "A simple hello world component",
-      "registryDependencies": ["button"],
+      "name": "vut-style",
+      "type": "registry:style",
+      "title": "VUT Design System",
+      "description": "Brno University of Technology design system with Vafle font support, sharp corners, and faculty theming.",
       "files": [
         {
-          "path": "registry/new-york/blocks/hello-world/hello-world.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "example-form",
-      "type": "registry:component",
-      "title": "Example Form",
-      "description": "A contact form with Zod validation.",
-      "dependencies": ["zod"],
-      "registryDependencies": ["button", "input", "label", "textarea", "card"],
-      "files": [
-        {
-          "path": "registry/new-york/blocks/example-form/example-form.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "complex-component",
-      "type": "registry:component",
-      "title": "Complex Component",
-      "description": "A complex component showing hooks, libs and components.",
-      "registryDependencies": ["card"],
-      "files": [
-        {
-          "path": "registry/new-york/blocks/complex-component/page.tsx",
-          "type": "registry:page",
-          "target": "app/pokemon/page.tsx"
-        },
-        {
-          "path": "registry/new-york/blocks/complex-component/components/pokemon-card.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/new-york/blocks/complex-component/components/pokemon-image.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/new-york/blocks/complex-component/lib/pokemon.ts",
+          "path": "registry/vut/style/vut-style/vut-style.ts",
           "type": "registry:lib"
-        },
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "theme-fit",
+      "type": "registry:theme",
+      "title": "FIT Theme",
+      "description": "Faculty of Information Technology color theme (light blue #00A9E0)",
+      "files": [
         {
-          "path": "registry/new-york/blocks/complex-component/hooks/use-pokemon.ts",
-          "type": "registry:hook"
+          "path": "registry/vut/theme/theme-fit/theme-fit.ts",
+          "type": "registry:theme"
         }
       ]
     },
     {
-      "name": "example-with-css",
-      "type": "registry:component",
-      "title": "Example with CSS",
-      "description": "A login form with a CSS file.",
+      "name": "theme-favu",
+      "type": "registry:theme",
+      "title": "FaVU Theme",
+      "description": "Faculty of Fine Arts color theme (pink #E782A9)",
       "files": [
         {
-          "path": "registry/new-york/blocks/example-with-css/example-card.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/new-york/blocks/example-with-css/example-card.css",
-          "type": "registry:component"
+          "path": "registry/vut/theme/theme-favu/theme-favu.ts",
+          "type": "registry:theme"
         }
       ]
+    },
+    {
+      "name": "theme-fekt",
+      "type": "registry:theme",
+      "title": "FEKT Theme",
+      "description": "Faculty of Electrical Engineering color theme (dark blue #003DA5)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fekt/theme-fekt.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-fsi",
+      "type": "registry:theme",
+      "title": "FSI Theme",
+      "description": "Faculty of Mechanical Engineering color theme (teal #004F71)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fsi/theme-fsi.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-fast",
+      "type": "registry:theme",
+      "title": "FAST Theme",
+      "description": "Faculty of Civil Engineering color theme (green #658D1B)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fast/theme-fast.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-fa",
+      "type": "registry:theme",
+      "title": "FA Theme",
+      "description": "Faculty of Architecture color theme (grey-blue #7A99AC)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fa/theme-fa.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-fch",
+      "type": "registry:theme",
+      "title": "FCH Theme",
+      "description": "Faculty of Chemistry color theme (teal #00AB8E)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fch/theme-fch.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-fp",
+      "type": "registry:theme",
+      "title": "FP Theme",
+      "description": "Faculty of Business and Management color theme (purple #8246AF)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-fp/theme-fp.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-usi",
+      "type": "registry:theme",
+      "title": "ÚSI Theme",
+      "description": "Institute of Forensic Engineering color theme (dark purple #201547)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-usi/theme-usi.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-cesa",
+      "type": "registry:theme",
+      "title": "CESA Theme",
+      "description": "Centre for Sports Activities color theme (cyan #009CA6)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-cesa/theme-cesa.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "theme-cvis",
+      "type": "registry:theme",
+      "title": "CVIS Theme",
+      "description": "Centre for Scientific Information color theme (grey #898D8D)",
+      "files": [
+        {
+          "path": "registry/vut/theme/theme-cvis/theme-cvis.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "VUT-styled button with sharp corners, uppercase text, and bold tracking.",
+      "files": [
+        {
+          "path": "registry/vut/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "VUT-styled input with sharp corners and faculty-color focus ring.",
+      "files": [
+        {
+          "path": "registry/vut/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "VUT-styled textarea with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "VUT-styled label with uppercase bold text.",
+      "files": [
+        {
+          "path": "registry/vut/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-label"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "VUT-styled card with sharp corners and no shadow.",
+      "files": [
+        {
+          "path": "registry/vut/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "VUT-styled select dropdown with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-select"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "VUT-styled checkbox with faculty color.",
+      "files": [
+        {
+          "path": "registry/vut/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-checkbox"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "VUT-styled radio group with faculty color.",
+      "files": [
+        {
+          "path": "registry/vut/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-radio-group"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "VUT-styled toggle switch with faculty color.",
+      "files": [
+        {
+          "path": "registry/vut/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-switch"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "VUT-styled form components with react-hook-form integration.",
+      "files": [
+        {
+          "path": "registry/vut/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["react-hook-form", "@hookform/resolvers", "@radix-ui/react-label", "@radix-ui/react-slot"],
+      "registryDependencies": ["label", "utils"]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "VUT-styled data table with uppercase headers and sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "VUT-styled badge with uppercase text.",
+      "files": [
+        {
+          "path": "registry/vut/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "VUT-styled avatar component.",
+      "files": [
+        {
+          "path": "registry/vut/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "VUT-styled horizontal/vertical separator.",
+      "files": [
+        {
+          "path": "registry/vut/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "VUT-styled loading skeleton.",
+      "files": [
+        {
+          "path": "registry/vut/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "VUT-styled tabs with underline active state.",
+      "files": [
+        {
+          "path": "registry/vut/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-tabs"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "VUT-styled accordion with uppercase headers.",
+      "files": [
+        {
+          "path": "registry/vut/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-accordion"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "VUT-styled breadcrumb navigation.",
+      "files": [
+        {
+          "path": "registry/vut/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-slot"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "VUT-styled pagination with sharp square page numbers.",
+      "files": [
+        {
+          "path": "registry/vut/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "VUT-styled modal dialog with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-dialog"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "VUT-styled slide-out drawer component.",
+      "files": [
+        {
+          "path": "registry/vut/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-dialog"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "VUT-styled dropdown menu with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-dropdown-menu"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "VUT-styled tooltip with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-tooltip"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "VUT-styled alert component with variants.",
+      "files": [
+        {
+          "path": "registry/vut/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "VUT-styled loading spinner.",
+      "files": [
+        {
+          "path": "registry/vut/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "VUT-styled progress bar with faculty color.",
+      "files": [
+        {
+          "path": "registry/vut/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-progress"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "VUT-styled calendar date picker.",
+      "files": [
+        {
+          "path": "registry/vut/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-popover", "react-day-picker", "date-fns"],
+      "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "VUT-styled range slider with faculty color.",
+      "files": [
+        {
+          "path": "registry/vut/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-slider"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "VUT-styled popover with sharp corners.",
+      "files": [
+        {
+          "path": "registry/vut/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-popover"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "container",
+      "type": "registry:block",
+      "title": "Container",
+      "description": "Responsive container with max-width and padding.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/container/container.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "header",
+      "type": "registry:block",
+      "title": "Header",
+      "description": "VUT header with logo, navigation, search, and language toggle.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/header/header.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "container", "utils"]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "VUT multi-column footer with links and contact info.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/footer/footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["button", "container", "separator", "utils"]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "Colored banner with title, breadcrumbs, and actions.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/page-header/page-header.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["breadcrumb", "container", "utils"]
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:block",
+      "title": "Theme Switcher",
+      "description": "Faculty theme selector dropdown.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/theme-switcher/theme-switcher.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["button", "dropdown-menu", "utils"]
+    },
+    {
+      "name": "hero-banner",
+      "type": "registry:block",
+      "title": "Hero Banner",
+      "description": "Full-width hero with image overlay and CTA buttons.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/hero-banner/hero-banner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["button", "container", "utils"]
+    },
+    {
+      "name": "cta-banner",
+      "type": "registry:block",
+      "title": "CTA Banner",
+      "description": "Call-to-action banner with title and button.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/cta-banner/cta-banner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["button", "container", "utils"]
+    },
+    {
+      "name": "split-section",
+      "type": "registry:block",
+      "title": "Split Section",
+      "description": "Two-column section with different backgrounds.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/split-section/split-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "statistics-bar",
+      "type": "registry:block",
+      "title": "Statistics Bar",
+      "description": "Horizontal statistics display with numbers and labels.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/statistics-bar/statistics-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["container", "utils"]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:block",
+      "title": "Filter Bar",
+      "description": "Horizontal filter bar with dropdowns and search.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/filter-bar/filter-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "select", "container", "utils"]
+    },
+    {
+      "name": "faculty-list",
+      "type": "registry:block",
+      "title": "Faculty List",
+      "description": "Expandable accordion list of faculties with color badges.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/faculty-list/faculty-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["accordion", "container", "utils"]
+    },
+    {
+      "name": "news-card",
+      "type": "registry:block",
+      "title": "News Card",
+      "description": "News article card with image, category, and date.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/news-card/news-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["badge", "utils"]
+    },
+    {
+      "name": "event-card",
+      "type": "registry:block",
+      "title": "Event Card",
+      "description": "Event card with date display, title, and location.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/event-card/event-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["badge", "utils"]
+    },
+    {
+      "name": "program-card",
+      "type": "registry:block",
+      "title": "Program Card",
+      "description": "Study program card with description and CTA button.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/program-card/program-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "card", "utils"]
+    },
+    {
+      "name": "calendar-list",
+      "type": "registry:block",
+      "title": "Calendar List",
+      "description": "Vertical list of upcoming events with dates.",
+      "files": [
+        {
+          "path": "registry/vut/blocks/calendar-list/calendar-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["utils"]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-banner",
+  "type": "registry:block",
+  "title": "Hero Banner",
+  "description": "Full-width hero with image overlay and CTA buttons.",
+  "registryDependencies": [
+    "button",
+    "container",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/vut/blocks/hero-banner/hero-banner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/vut/ui/button\"\nimport { Container } from \"@/registry/vut/blocks/container/container\"\nimport { useFaculty } from \"@/lib/vut-context\"\n\ninterface HeroBannerProps extends React.HTMLAttributes<HTMLElement> {\n  title: string\n  subtitle?: string\n  description?: string\n  image?: string\n  imageAlt?: string\n  primaryAction?: { label: string; href: string }\n  secondaryAction?: { label: string; href: string }\n  overlayPosition?: \"left\" | \"right\" | \"center\"\n}\n\nfunction HeroBanner({\n  className,\n  title,\n  subtitle,\n  description,\n  image,\n  imageAlt,\n  primaryAction,\n  secondaryAction,\n  overlayPosition = \"left\",\n  ...props\n}: HeroBannerProps) {\n  const { facultyConfig } = useFaculty()\n\n  return (\n    <section\n      data-slot=\"hero-banner\"\n      className={cn(\"relative min-h-[400px] md:min-h-[500px]\", className)}\n      {...props}\n    >\n      {image && (\n        <div className=\"absolute inset-0\">\n          <img\n            src={image}\n            alt={imageAlt ?? \"\"}\n            className=\"size-full object-cover\"\n          />\n          <div className=\"absolute inset-0 bg-black/30\" />\n        </div>\n      )}\n\n      <Container className=\"relative h-full min-h-[400px] md:min-h-[500px] flex items-center\">\n        <div\n          className={cn(\n            \"max-w-lg p-6 md:p-8\",\n            overlayPosition === \"left\" && \"mr-auto\",\n            overlayPosition === \"right\" && \"ml-auto text-right\",\n            overlayPosition === \"center\" && \"mx-auto text-center\"\n          )}\n          style={{ backgroundColor: facultyConfig.color }}\n        >\n          {subtitle && (\n            <p className=\"text-sm font-bold uppercase tracking-wide text-white/80 mb-2\">\n              {subtitle}\n            </p>\n          )}\n          <h1 className=\"text-2xl md:text-4xl font-bold uppercase tracking-wide text-white mb-4\">\n            {title}\n          </h1>\n          {description && (\n            <p className=\"text-white/90 mb-6\">{description}</p>\n          )}\n          {(primaryAction || secondaryAction) && (\n            <div className={cn(\n              \"flex gap-3\",\n              overlayPosition === \"center\" && \"justify-center\"\n            )}>\n              {primaryAction && (\n                <Button\n                  asChild\n                  variant=\"default\"\n                  className=\"bg-white text-foreground hover:bg-white/90\"\n                >\n                  <a href={primaryAction.href}>{primaryAction.label}</a>\n                </Button>\n              )}\n              {secondaryAction && (\n                <Button\n                  asChild\n                  variant=\"outline\"\n                  className=\"border-white text-white hover:bg-white hover:text-foreground\"\n                >\n                  <a href={secondaryAction.href}>{secondaryAction.label}</a>\n                </Button>\n              )}\n            </div>\n          )}\n        </div>\n      </Container>\n    </section>\n  )\n}\n\nexport { HeroBanner }\nexport type { HeroBannerProps }\n",
+      "type": "registry:component"
+    }
+  ]
+}

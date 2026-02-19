@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-fsi",
+  "type": "registry:theme",
+  "title": "FSI Theme",
+  "description": "Faculty of Mechanical Engineering color theme (teal #004F71)",
+  "files": [
+    {
+      "path": "registry/vut/theme/theme-fsi/theme-fsi.ts",
+      "content": "export const theme = {\n  name: \"theme-fsi\",\n  cssVars: {\n    light: {\n      primary: \"#004F71\",\n      ring: \"#004F71\",\n    },\n    dark: {\n      primary: \"#004F71\",\n      ring: \"#004F71\",\n    },\n  },\n}\n\nexport default theme\n",
+      "type": "registry:theme"
+    }
+  ]
+}

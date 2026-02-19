@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "container",
+  "type": "registry:block",
+  "title": "Container",
+  "description": "Responsive container with max-width and padding.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/vut/blocks/container/container.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ninterface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {\n  size?: \"sm\" | \"default\" | \"lg\" | \"xl\" | \"full\"\n}\n\nfunction Container({\n  className,\n  size = \"default\",\n  children,\n  ...props\n}: ContainerProps) {\n  const sizeClasses = {\n    sm: \"max-w-3xl\",\n    default: \"max-w-5xl\",\n    lg: \"max-w-6xl\",\n    xl: \"max-w-7xl\",\n    full: \"max-w-full\",\n  }\n\n  return (\n    <div\n      data-slot=\"container\"\n      className={cn(\n        \"mx-auto w-full px-4 sm:px-6 lg:px-8\",\n        sizeClasses[size],\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { Container }\nexport type { ContainerProps }\n",
+      "type": "registry:component"
+    }
+  ]
+}
