@@ -1,7 +1,10 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
+import { buttonVariants } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { 
   Palette,
   ArrowRight,
@@ -17,6 +20,7 @@ import {
   ListCollapse,
   Columns
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const components = [
   { name: "Card", description: "Content container with header, body, and footer sections.", icon: RectangleVertical, status: "stable", slug: "card" },
@@ -34,28 +38,16 @@ const components = [
 export default function DataDisplayPage() {
   return (
     <div>
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/components" className="hover:text-primary font-bold uppercase tracking-wide">Components</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Data Display</span>
-          </div>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center">
-              <Palette className="size-8" />
-            </div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide">Data Display</h1>
-            </div>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Cards, tables, and visualization components for presenting academic content.
-          </p>
-        </Container>
-      </section>
+      <PageHeader
+        title="Data Display"
+        description="Cards, tables, and visualization components for presenting academic content."
+        icon={Palette}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Components", href: "/components" },
+          { label: "Data Display" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>
@@ -75,9 +67,12 @@ export default function DataDisplayPage() {
                     <CardDescription>{component.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Link href={`/components/ui/${component.slug}`} className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 w-full">
+                    <Link 
+                      href={`/components/ui/${component.slug}`} 
+                      className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-full gap-2")}
+                    >
                       View Component
-                      <ArrowRight className="ml-2 size-4" />
+                      <ArrowRight className="size-4" />
                     </Link>
                   </CardContent>
                 </Card>
@@ -90,13 +85,19 @@ export default function DataDisplayPage() {
       <section className="py-12 bg-muted/30 border-y-2 border-border">
         <Container>
           <div className="flex justify-between items-center">
-            <Link href="/components/overlays" className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-11 px-6">
-              <ArrowLeft className="mr-2 size-4" />
+            <Link 
+              href="/components/overlays" 
+              className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
+            >
+              <ArrowLeft className="size-4" />
               Overlays
             </Link>
-            <Link href="/components/feedback" className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-6">
+            <Link 
+              href="/components/feedback" 
+              className={cn(buttonVariants(), "gap-2")}
+            >
               Feedback
-              <ArrowRight className="ml-2 size-4" />
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </Container>

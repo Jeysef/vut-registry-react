@@ -1,9 +1,7 @@
-import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
-
-import { Header } from "@/components/header";
+import { PageHeader } from "@/components/ui/page-header";
 import { Check, AlertTriangle, Keyboard, Eye } from "lucide-react";
 
 const standards = [
@@ -15,26 +13,16 @@ const standards = [
 
 export default function AccessibilityPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Accessibility</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Accessibility
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Built to be accessible to all users, meeting WCAG 2.1 AA standards.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Accessibility"
+        description="Built to be accessible to all users, meeting WCAG 2.1 AA standards."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Accessibility" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>

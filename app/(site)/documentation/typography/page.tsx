@@ -1,32 +1,20 @@
-import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
-
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function TypographyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Typography</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Typography
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Type scale and hierarchy for VUT Design System.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Typography"
+        description="Type scale and hierarchy for VUT Design System."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Typography" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>

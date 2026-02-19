@@ -1,32 +1,20 @@
-import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle } from "@/registry/vut/ui/card";
-
-import { Header } from "@/components/header";
+import { PageHeader } from "@/components/ui/page-header";
 import { Moon, Sun, Monitor } from "lucide-react";
 
 export default function DarkModePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Dark Mode</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Dark Mode
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Built-in dark mode support with automatic switching.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Dark Mode"
+        description="Built-in dark mode support with automatic switching."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Dark Mode" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>
@@ -62,7 +50,7 @@ export default function DarkModePage() {
               <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                 Toggle dark mode using the switch in the header:
               </p>
-              <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+              <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
 {`// The theme is automatically applied via CSS classes
 // Use 'dark:' modifier in Tailwind classes
 

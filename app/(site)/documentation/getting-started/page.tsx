@@ -2,32 +2,22 @@ import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent } from "@/registry/vut/ui/card";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
 import { Button } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { ArrowRight } from "lucide-react";
 
 export default function GettingStartedPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Getting Started</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Getting Started
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Learn how to install and use the VUT Design System in your projects.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Getting Started"
+        description="Learn how to install and use the VUT Design System in your projects."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Getting Started" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>
@@ -45,13 +35,13 @@ export default function GettingStartedPage() {
                   <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                     Install the VUT Design System via npm:
                   </p>
-                  <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                  <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
                     npm install @vut/design-system
                   </pre>
                   <p className="text-muted-foreground mt-4 font-bold uppercase tracking-wide">
                     Or with pnpm:
                   </p>
-                  <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                  <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
                     pnpm add @vut/design-system
                   </pre>
                 </CardContent>
@@ -71,7 +61,7 @@ export default function GettingStartedPage() {
                   <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                     Add the VUT preset to your tailwind.config.ts:
                   </p>
-                  <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                  <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
 {`import type { Config } from "tailwindcss";
 import vutPreset from "@vut/design-system/tailwind";
 
@@ -102,7 +92,7 @@ export default config;`}
                   <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                     Import the global styles in your layout:
                   </p>
-                  <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                  <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
 {`import "@vut/design-system/globals.css";
 
 export default function RootLayout({ children }) {
@@ -130,7 +120,7 @@ export default function RootLayout({ children }) {
                   <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                     Start using components in your application:
                   </p>
-                  <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                  <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
 {`import { Button } from "@vut/design-system/button";
 
 export default function Page() {

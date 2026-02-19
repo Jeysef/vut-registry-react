@@ -19,31 +19,25 @@ interface VutContextValue {
   faculty: FacultyId
   facultyConfig: ReturnType<typeof getFaculty>
   setFaculty: (faculty: FacultyId) => void
-  isDark: boolean
-  toggleDark: () => void
 }
 
 const VutContext = createContext<VutContextValue | null>(null)
 
 const STORAGE_KEY_FACULTY = "vut-faculty"
-const STORAGE_KEY_DARK = "vut-dark"
 
 interface VutProviderProps {
   children: ReactNode
   defaultFaculty?: FacultyId
-  defaultDark?: boolean
   persistToStorage?: boolean
 }
 
 export function VutProvider({
   children,
   defaultFaculty = "vut",
-  defaultDark = false,
   persistToStorage = true,
 }: VutProviderProps) {
   const [mounted, setMounted] = useState(false)
   const [faculty, setFacultyState] = useState<FacultyId>(defaultFaculty)
-  const [isDark, setIsDark] = useState(defaultDark)
 
   useEffect(() => {
     setMounted(true)
@@ -53,24 +47,8 @@ export function VutProvider({
       if (storedFaculty && isValidFaculty(storedFaculty)) {
         setFacultyState(storedFaculty)
       }
-
-      const storedDark = localStorage.getItem(STORAGE_KEY_DARK)
-      if (storedDark !== null) {
-        setIsDark(storedDark === "true")
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setIsDark(true)
-      }
     }
   }, [persistToStorage])
-
-  useEffect(() => {
-    if (mounted) {
-      document.documentElement.classList.toggle("dark", isDark)
-      if (persistToStorage && typeof window !== "undefined") {
-        localStorage.setItem(STORAGE_KEY_DARK, String(isDark))
-      }
-    }
-  }, [isDark, mounted, persistToStorage])
 
   const setFaculty = useCallback(
     (newFaculty: FacultyId) => {
@@ -82,10 +60,6 @@ export function VutProvider({
     [persistToStorage]
   )
 
-  const toggleDark = useCallback(() => {
-    setIsDark((prev) => !prev)
-  }, [])
-
   const facultyConfig = getFaculty(faculty)
 
   if (!mounted) {
@@ -95,8 +69,6 @@ export function VutProvider({
           faculty: defaultFaculty,
           facultyConfig: getFaculty(defaultFaculty),
           setFaculty: () => {},
-          isDark: defaultDark,
-          toggleDark: () => {},
         }}
       >
         {children}
@@ -110,8 +82,6 @@ export function VutProvider({
         faculty,
         facultyConfig,
         setFaculty,
-        isDark,
-        toggleDark,
       }}
     >
       <div className={`theme-${faculty}`}>{children}</div>

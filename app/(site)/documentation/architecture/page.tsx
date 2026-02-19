@@ -1,9 +1,11 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
+import { buttonVariants } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { 
   ArrowRight, 
   Layers, 
@@ -13,6 +15,7 @@ import {
   GitBranch,
   CheckCircle2
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const techStack = [
   {
@@ -58,26 +61,16 @@ const principles = [
 
 export default function ArchitecturePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Architecture</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Architecture
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Understanding the technical foundation of the VUT Design System.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Architecture"
+        description="Understanding the technical foundation of the VUT Design System."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Architecture" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>
@@ -111,10 +104,10 @@ export default function ArchitecturePage() {
                       href={tech.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-11 px-6 w-full"
+                      className={cn(buttonVariants({ variant: "outline" }), "w-full gap-2")}
                     >
                       Learn More
-                      <ArrowRight className="ml-2 size-4" />
+                      <ArrowRight className="size-4" />
                     </Link>
                   </CardContent>
                 </Card>
@@ -162,7 +155,7 @@ export default function ArchitecturePage() {
                 <p className="text-muted-foreground mb-4 font-bold uppercase tracking-wide">
                   Components are organized in a registry pattern for easy discovery and installation.
                 </p>
-                <pre className="bg-muted p-4 rounded-none font-mono text-sm overflow-x-auto">
+                <pre className="bg-muted p-4 font-mono text-sm overflow-x-auto">
 {`registry/
 ├── vut/
 │   ├── ui/           # Primitive components
@@ -201,14 +194,14 @@ export default function ArchitecturePage() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link 
                 href="/documentation/getting-started"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-6"
+                className={cn(buttonVariants(), "gap-2")}
               >
                 Getting Started
-                <ArrowRight className="ml-2 size-4" />
+                <ArrowRight className="size-4" />
               </Link>
               <Link 
                 href="/components"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-11 px-6"
+                className={cn(buttonVariants({ variant: "outline" }))}
               >
                 Components
               </Link>

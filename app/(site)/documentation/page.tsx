@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
-import { Button } from "@/registry/vut/ui/button";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
+import { Button } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { 
   BookOpen,
   ArrowRight,
@@ -95,30 +95,16 @@ const quickLinks = [
 
 export default function DocumentationPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      {/* Page Header */}
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Documentation</span>
-          </div>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center">
-              <BookOpen className="size-8" />
-            </div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide">Documentation</h1>
-            </div>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Everything you need to build with the VUT Design System.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Documentation"
+        description="Everything you need to build with the VUT Design System."
+        icon={BookOpen}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation" }
+        ]}
+      />
 
       {/* Documentation Sections */}
       <section className="py-16">

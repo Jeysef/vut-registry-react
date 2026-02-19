@@ -15,11 +15,17 @@ import { useFaculty, faculties } from "@/lib/vut-context";
 import { useTheme } from "next-themes";
 import type { FacultyId } from "@/lib/faculty-config";
 import { Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function Header() {
   const { faculty, setFaculty } = useFaculty();
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const facultyList = Object.values(faculties);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <header className="bg-primary text-primary-foreground sticky top-0 z-50">
@@ -40,11 +46,13 @@ export function Header() {
             {/* Theme Toggle */}
             <div className="flex items-center gap-2">
               <Sun className="size-4 text-white" />
-              <Switch
-                checked={theme === "dark"}
-                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-                className="data-[state=checked]:bg-white data-[state=unchecked]:bg-white/30"
-              />
+              {mounted && (
+                <Switch
+                  checked={theme === "dark"}
+                  onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+                  className="data-[state=checked]:bg-white data-[state=unchecked]:bg-white/30"
+                />
+              )}
               <Moon className="size-4 text-white" />
             </div>
 

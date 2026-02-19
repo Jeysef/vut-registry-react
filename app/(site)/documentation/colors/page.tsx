@@ -1,34 +1,26 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent } from "@/registry/vut/ui/card";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
-import { Button } from "@/registry/vut/ui/button";
+import { buttonVariants } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { faculties } from "@/lib/faculty-config";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function ColorsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <Link href="/documentation" className="hover:text-primary font-bold uppercase tracking-wide">Documentation</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Color Tokens</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Color Tokens
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            VUT color system with faculty-specific themes.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Color Tokens"
+        description="VUT color system with faculty-specific themes."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "/documentation" },
+          { label: "Color Tokens" }
+        ]}
+      />
 
       <section className="py-16">
         <Container>
@@ -60,12 +52,13 @@ export default function ColorsPage() {
       <section className="py-12 bg-muted/30 border-y-2 border-border">
         <Container>
           <div className="text-center">
-            <Button asChild>
-              <Link href="/themes">
-                View All Themes
-                <ArrowRight className="ml-2 size-4" />
-              </Link>
-            </Button>
+            <Link 
+              href="/themes"
+              className={cn(buttonVariants(), "gap-2")}
+            >
+              View All Themes
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
         </Container>
       </section>

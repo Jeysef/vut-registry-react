@@ -1,9 +1,11 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
 import { Separator } from "@/registry/vut/ui/separator";
-import { Header } from "@/components/header";
+import { buttonVariants } from "@/registry/vut/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { 
   ArrowRight,
   LayoutTemplate,
@@ -20,6 +22,7 @@ import {
   Split,
   Palette
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const blocks = [
   {
@@ -133,25 +136,15 @@ const categories = ["All", "Layout", "Navigation", "Marketing", "Content", "Data
 
 export default function BlocksPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      {/* Page Header */}
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Blocks</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide mb-4">
-            Block Components
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            Pre-built section components for rapid page construction. Combine these blocks to create complete pages.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Block Components"
+        description="Pre-built section components for rapid page construction. Combine these blocks to create complete pages."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Blocks" }
+        ]}
+      />
 
       {/* Category Filter */}
       <section className="py-8 border-b-2 border-border">
@@ -160,6 +153,7 @@ export default function BlocksPage() {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
                 className="px-4 py-2 text-xs font-bold uppercase tracking-wide border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all rounded-none"
               >
                 {category}
@@ -251,14 +245,14 @@ npx shadcn add @vut/blocks/header
             <div className="flex flex-wrap justify-center gap-4">
               <Link 
                 href="/components"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-6"
+                className={cn(buttonVariants(), "gap-2")}
               >
                 Browse UI Components
-                <ArrowRight className="ml-2 size-4" />
+                <ArrowRight className="size-4" />
               </Link>
               <Link 
                 href="/documentation"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground h-11 px-6"
+                className={cn(buttonVariants({ variant: "outline" }))}
               >
                 Documentation
               </Link>

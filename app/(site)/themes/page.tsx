@@ -1,41 +1,30 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/registry/vut/blocks/container/container";
 import { Card, CardContent } from "@/registry/vut/ui/card";
 import { Badge } from "@/registry/vut/ui/badge";
 import { Separator } from "@/registry/vut/ui/separator";
+import { buttonVariants } from "@/registry/vut/ui/button";
 import { Logo } from "@/registry/vut/ui/logo";
-import { Header } from "@/components/header";
+import { PageHeader } from "@/components/ui/page-header";
 import { faculties, type FacultyId } from "@/lib/faculty-config";
 import { ArrowRight, Palette, Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function ThemesPage() {
   const facultyList = Object.values(faculties);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
-      {/* Page Header */}
-      <section className="bg-muted/30 border-b-2 border-border py-12">
-        <Container>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <Link href="/" className="hover:text-primary font-bold uppercase tracking-wide">Home</Link>
-            <span>/</span>
-            <span className="font-bold uppercase tracking-wide">Themes</span>
-          </div>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center">
-              <Palette className="size-8" />
-            </div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-wide">Faculty Themes</h1>
-            </div>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl font-bold uppercase tracking-wide">
-            12 faculty-specific themes that maintain unified design language while expressing individual identity.
-          </p>
-        </Container>
-      </section>
+    <div>
+      <PageHeader
+        title="Faculty Themes"
+        description="12 faculty-specific themes that maintain unified design language while expressing individual identity."
+        icon={Palette}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Themes" }
+        ]}
+      />
 
       {/* Themes Grid */}
       <section className="py-16">
@@ -123,10 +112,10 @@ export default function ThemesPage() {
           <div className="flex justify-center">
             <Link 
               href="/components"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-none select-none bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 text-base"
+              className={cn(buttonVariants({ size: "lg" }), "gap-2")}
             >
               Browse Components
-              <ArrowRight className="ml-2 size-4" />
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </Container>
