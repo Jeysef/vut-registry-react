@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-fast",
-  "type": "registry:theme",
   "title": "FAST Theme",
   "description": "Faculty of Civil Engineering color theme (green #658D1B)",
   "files": [
@@ -10,5 +9,6 @@
       "content": "export const theme = {\n  name: \"theme-fast\",\n  cssVars: {\n    light: {\n      primary: \"#658D1B\",\n      ring: \"#658D1B\",\n    },\n    dark: {\n      primary: \"#658D1B\",\n      ring: \"#658D1B\",\n    },\n  },\n}\n\nexport default theme\n",
       "type": "registry:theme"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }

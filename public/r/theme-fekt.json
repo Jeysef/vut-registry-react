@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-fekt",
-  "type": "registry:theme",
   "title": "FEKT Theme",
   "description": "Faculty of Electrical Engineering color theme (dark blue #003DA5)",
   "files": [
@@ -10,5 +9,6 @@
       "content": "export const theme = {\n  name: \"theme-fekt\",\n  cssVars: {\n    light: {\n      primary: \"#003DA5\",\n      ring: \"#003DA5\",\n    },\n    dark: {\n      primary: \"#003DA5\",\n      ring: \"#003DA5\",\n    },\n  },\n}\n\nexport default theme\n",
       "type": "registry:theme"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }

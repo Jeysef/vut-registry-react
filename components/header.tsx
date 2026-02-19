@@ -28,7 +28,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="bg-primary text-primary-foreground sticky top-0 z-50">
+    <header className="bg-primary text-primary-foreground sticky top-0 z-50 shadow-md">
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
@@ -45,7 +45,7 @@ export function Header() {
           <div className="flex items-center gap-4">
             {/* Theme Toggle */}
             <div className="flex items-center gap-2">
-              <Sun className="size-4 text-white" />
+              <Sun className="size-4 text-primary-foreground" />
               {mounted && (
                 <Switch
                   checked={theme === "dark"}
@@ -53,7 +53,7 @@ export function Header() {
                   className="data-[state=checked]:bg-white data-[state=unchecked]:bg-white/30"
                 />
               )}
-              <Moon className="size-4 text-white" />
+              <Moon className="size-4 text-primary-foreground" />
             </div>
 
             {/* Faculty Select */}
@@ -61,10 +61,10 @@ export function Header() {
               value={faculty}
               onValueChange={(value) => setFaculty(value as FacultyId)}
             >
-              <SelectTrigger className="w-[180px] bg-white text-foreground border-none focus:ring-2 focus:ring-white/50">
+              <SelectTrigger className="w-[180px] bg-white/10 text-primary-foreground border border-white/20 focus:ring-2 focus:ring-white/50">
                 <SelectValue placeholder="Select Faculty">
                   <div className="flex items-center gap-2">
-                    <div className="bg-white p-1">
+                    <div className="bg-background dark:bg-black rounded-sm overflow-hidden">
                       <Logo faculty={faculty} size="sm" />
                     </div>
                     <span className="font-bold uppercase tracking-wide text-xs">
@@ -77,7 +77,7 @@ export function Header() {
                 {facultyList.map((f) => (
                   <SelectItem key={f.id} value={f.id}>
                     <div className="flex items-center gap-2">
-                      <div className="bg-white p-1">
+                      <div className="bg-background dark:bg-black rounded-sm overflow-hidden">
                         <Logo faculty={f.id as FacultyId} size="sm" />
                       </div>
                       <span className="font-bold uppercase tracking-wide text-xs">{f.abbr}</span>

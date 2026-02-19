@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "split-section",
-  "type": "registry:block",
   "title": "Split Section",
   "description": "Two-column section with different backgrounds.",
   "registryDependencies": [
@@ -14,5 +13,6 @@
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/vut/ui/button\"\nimport { Container } from \"@/registry/vut/blocks/container/container\"\nimport { useFaculty } from \"@/lib/vut-context\"\n\ninterface SplitSectionProps extends React.HTMLAttributes<HTMLElement> {\n  leftContent: {\n    title: string\n    description?: string\n    action?: { label: string; href: string }\n  }\n  rightContent: {\n    title: string\n    description?: string\n    action?: { label: string; href: string }\n  }\n  rightVariant?: \"primary\" | \"secondary\"\n}\n\nfunction SplitSection({\n  className,\n  leftContent,\n  rightContent,\n  rightVariant = \"primary\",\n  ...props\n}: SplitSectionProps) {\n  const { facultyConfig } = useFaculty()\n\n  return (\n    <section\n      data-slot=\"split-section\"\n      className={cn(\"grid md:grid-cols-2\", className)}\n      {...props}\n    >\n      <div className=\"p-8 md:p-12 lg:p-16 bg-background\">\n        <h2 className=\"text-2xl font-bold uppercase tracking-wide mb-4\">\n          {leftContent.title}\n        </h2>\n        {leftContent.description && (\n          <p className=\"text-muted-foreground mb-6\">\n            {leftContent.description}\n          </p>\n        )}\n        {leftContent.action && (\n          <Button\n            asChild\n            variant=\"outline\"\n            className=\"border-current\"\n            style={{ borderColor: facultyConfig.color, color: facultyConfig.color }}\n          >\n            <a href={leftContent.action.href}>{leftContent.action.label}</a>\n          </Button>\n        )}\n      </div>\n\n      <div\n        className=\"p-8 md:p-12 lg:p-16 text-white\"\n        style={rightVariant === \"primary\" ? { backgroundColor: facultyConfig.color } : { backgroundColor: \"#1a1a1a\" }}\n      >\n        <h2 className=\"text-2xl font-bold uppercase tracking-wide mb-4\">\n          {rightContent.title}\n        </h2>\n        {rightContent.description && (\n          <p className=\"text-white/80 mb-6\">\n            {rightContent.description}\n          </p>\n        )}\n        {rightContent.action && (\n          <Button\n            asChild\n            variant=\"outline\"\n            className=\"border-white text-white hover:bg-white hover:text-foreground\"\n          >\n            <a href={rightContent.action.href}>{rightContent.action.label}</a>\n          </Button>\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport { SplitSection }\nexport type { SplitSectionProps }\n",
       "type": "registry:component"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

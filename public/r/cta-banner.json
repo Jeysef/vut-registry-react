@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "cta-banner",
-  "type": "registry:block",
   "title": "CTA Banner",
   "description": "Call-to-action banner with title and button.",
   "registryDependencies": [
@@ -15,5 +14,6 @@
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/vut/ui/button\"\nimport { Container } from \"@/registry/vut/blocks/container/container\"\nimport { useFaculty } from \"@/lib/vut-context\"\n\ninterface CtaBannerProps extends React.HTMLAttributes<HTMLElement> {\n  title: string\n  description?: string\n  action?: { label: string; href: string }\n  variant?: \"primary\" | \"muted\"\n}\n\nfunction CtaBanner({\n  className,\n  title,\n  description,\n  action,\n  variant = \"primary\",\n  ...props\n}: CtaBannerProps) {\n  const { facultyConfig } = useFaculty()\n\n  return (\n    <section\n      data-slot=\"cta-banner\"\n      className={cn(\"py-12\", className)}\n      style={variant === \"primary\" ? { backgroundColor: facultyConfig.color } : undefined}\n      {...props}\n    >\n      <Container>\n        <div className=\"flex flex-col md:flex-row items-center justify-between gap-6\">\n          <div className=\"text-center md:text-left\">\n            <h2 className={cn(\n              \"text-2xl font-bold uppercase tracking-wide\",\n              variant === \"primary\" ? \"text-white\" : \"text-foreground\"\n            )}>\n              {title}\n            </h2>\n            {description && (\n              <p className={cn(\n                \"mt-2\",\n                variant === \"primary\" ? \"text-white/80\" : \"text-muted-foreground\"\n              )}>\n                {description}\n              </p>\n            )}\n          </div>\n          {action && (\n            <Button\n              asChild\n              variant={variant === \"primary\" ? \"default\" : \"outline\"}\n              className={variant === \"primary\" ? \"bg-white text-foreground hover:bg-white/90\" : undefined}\n            >\n              <a href={action.href}>{action.label}</a>\n            </Button>\n          )}\n        </div>\n      </Container>\n    </section>\n  )\n}\n\nexport { CtaBanner }\nexport type { CtaBannerProps }\n",
       "type": "registry:component"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

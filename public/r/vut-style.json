@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "vut-style",
-  "type": "registry:style",
   "title": "VUT Design System",
   "description": "Brno University of Technology design system with Vafle font support, sharp corners, and faculty theming.",
   "registryDependencies": [
@@ -13,5 +12,6 @@
       "content": "export { VutProvider, useFaculty, useFacultyColor, useFacultyLogo, faculties } from \"@/lib/vut-context\"\nexport type { FacultyId, FacultyConfig } from \"@/lib/faculty-config\"\nexport { getFaculty, getFacultyColor, getFacultyAbbr, isValidFaculty, facultyList, facultyIds } from \"@/lib/faculty-config\"\n",
       "type": "registry:lib"
     }
-  ]
+  ],
+  "type": "registry:style"
 }

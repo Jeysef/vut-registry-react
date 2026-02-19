@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "news-card",
-  "type": "registry:block",
   "title": "News Card",
   "description": "News article card with image, category, and date.",
   "registryDependencies": [
@@ -14,5 +13,6 @@
       "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/registry/vut/ui/badge\"\n\ninterface NewsCardProps {\n  title: string\n  excerpt?: string\n  date?: string\n  image?: string\n  imageAlt?: string\n  category?: string\n  href?: string\n  className?: string\n}\n\nfunction NewsCard({\n  className,\n  title,\n  excerpt,\n  date,\n  image,\n  imageAlt,\n  category,\n  href,\n}: NewsCardProps) {\n  return (\n    <a\n      data-slot=\"news-card\"\n      href={href}\n      className={cn(\n        \"group block bg-card border transition-colors hover:border-primary\",\n        className\n      )}\n    >\n      {image && (\n        <div className=\"aspect-video overflow-hidden\">\n          <img\n            src={image}\n            alt={imageAlt ?? \"\"}\n            className=\"size-full object-cover transition-transform group-hover:scale-105\"\n          />\n        </div>\n      )}\n      <div className=\"p-4 space-y-3\">\n        <div className=\"flex items-center gap-2\">\n          {category && (\n            <Badge variant=\"default\" size=\"sm\">\n              {category}\n            </Badge>\n          )}\n          {date && (\n            <span className=\"text-xs text-muted-foreground\">{date}</span>\n          )}\n        </div>\n        <h3 className=\"font-bold uppercase tracking-wide line-clamp-2 group-hover:text-primary transition-colors\">\n          {title}\n        </h3>\n        {excerpt && (\n          <p className=\"text-sm text-muted-foreground line-clamp-2\">\n            {excerpt}\n          </p>\n        )}\n      </div>\n    </a>\n  )\n}\n\nexport { NewsCard }\nexport type { NewsCardProps }\n",
       "type": "registry:component"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

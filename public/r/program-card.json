@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "program-card",
-  "type": "registry:block",
   "title": "Program Card",
   "description": "Study program card with description and CTA button.",
   "dependencies": [
@@ -18,5 +17,6 @@
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowRight } from \"lucide-react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/vut/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/registry/vut/ui/card\"\nimport { useFaculty } from \"@/lib/vut-context\"\n\ninterface ProgramCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string\n  description?: string\n  faculty?: string\n  level?: string\n  language?: string\n  href?: string\n  actionLabel?: string\n}\n\nfunction ProgramCard({\n  className,\n  title,\n  description,\n  faculty,\n  level,\n  language,\n  href,\n  actionLabel = \"Zjistit více\",\n  ...props\n}: ProgramCardProps) {\n  const { facultyConfig } = useFaculty()\n\n  return (\n    <Card\n      data-slot=\"program-card\"\n      className={cn(\"flex flex-col\", className)}\n      {...props}\n    >\n      <CardHeader>\n        {faculty && (\n          <CardDescription className=\"uppercase text-xs tracking-wide\">\n            {faculty}\n          </CardDescription>\n        )}\n        <CardTitle className=\"text-lg\">{title}</CardTitle>\n      </CardHeader>\n      <CardContent className=\"flex-1 space-y-2\">\n        {description && (\n          <p className=\"text-sm text-muted-foreground line-clamp-3\">\n            {description}\n          </p>\n        )}\n        <div className=\"flex flex-wrap gap-2\">\n          {level && (\n            <span className=\"text-xs bg-muted px-2 py-1 uppercase\">\n              {level}\n            </span>\n          )}\n          {language && (\n            <span className=\"text-xs bg-muted px-2 py-1 uppercase\">\n              {language}\n            </span>\n          )}\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button\n          asChild\n          variant=\"outline\"\n          className=\"w-full\"\n          style={{ borderColor: facultyConfig.color, color: facultyConfig.color }}\n        >\n          <a href={href}>\n            {actionLabel}\n            <ArrowRight className=\"size-4 ml-2\" />\n          </a>\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n\nexport { ProgramCard }\nexport type { ProgramCardProps }\n",
       "type": "registry:component"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

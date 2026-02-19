@@ -271,18 +271,17 @@
       "registryDependencies": ["utils"]
     },
     {
-      "name": "form",
+      "name": "field",
       "type": "registry:ui",
-      "title": "Form",
-      "description": "VUT-styled form components with react-hook-form integration.",
+      "title": "Field",
+      "description": "VUT-styled form field components for building forms.",
       "files": [
         {
-          "path": "registry/vut/ui/form.tsx",
+          "path": "registry/vut/ui/field.tsx",
           "type": "registry:ui"
         }
       ],
-      "dependencies": ["react-hook-form", "@hookform/resolvers", "@radix-ui/react-label", "@radix-ui/react-slot"],
-      "registryDependencies": ["label", "utils"]
+      "registryDependencies": ["label", "separator", "utils"]
     },
     {
       "name": "table",

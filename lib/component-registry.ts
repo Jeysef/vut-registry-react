@@ -749,6 +749,107 @@ export const componentRegistry: Record<string, ComponentMeta> = {
     relatedComponents: ["button", "table"],
   },
 
+  container: {
+    name: "Container",
+    slug: "container",
+    description: "A wrapper component that provides consistent max-width and padding. Used as the foundation for page layouts.",
+    category: "layout",
+    importPath: "@/registry/vut/blocks/container/container",
+    installation: "npx shadcn add @vut/design-system/container",
+    props: [
+      { name: "size", type: "'sm' | 'default' | 'lg' | 'xl' | 'full'", default: "'default'", description: "The container max-width size" },
+    ],
+    sizes: ["sm", "default", "lg", "xl", "full"],
+    examples: [
+      { id: "default", title: "Default", code: `<Container>
+  <h1>Page Content</h1>
+</Container>` },
+      { id: "sizes", title: "Sizes", code: `<div className="flex flex-col gap-4">
+  <Container size="sm"><h3>Small</h3></Container>
+  <Container size="default"><h3>Default</h3></Container>
+  <Container size="lg"><h3>Large</h3></Container>
+</div>` },
+    ],
+    relatedComponents: ["grid", "stack", "resizable"],
+  },
+
+  grid: {
+    name: "Grid",
+    slug: "grid",
+    description: "CSS Grid-based layout system for creating complex page structures with responsive columns and gaps.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/grid",
+    installation: "npx shadcn add @vut/design-system/grid",
+    props: [
+      { name: "cols", type: "number | { base?: number; sm?: number; md?: number; lg?: number }", default: "1", description: "Number of columns" },
+      { name: "gap", type: "number | { base?: number; sm?: number; md?: number; lg?: number }", default: "4", description: "Gap between grid items" },
+    ],
+    examples: [
+      { id: "default", title: "Default Grid", code: `<Grid cols={3} gap={4}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Grid>` },
+      { id: "responsive", title: "Responsive", code: `<Grid cols={{ base: 1, md: 2, lg: 3 }} gap={6}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Grid>` },
+    ],
+    relatedComponents: ["stack", "container", "resizable"],
+  },
+
+  stack: {
+    name: "Stack",
+    slug: "stack",
+    description: "Vertical and horizontal stack layouts with consistent spacing. A flexbox-based layout primitive.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/stack",
+    installation: "npx shadcn add @vut/design-system/stack",
+    props: [
+      { name: "direction", type: "'horizontal' | 'vertical'", default: "'vertical'", description: "Stack direction" },
+      { name: "gap", type: "number", default: "4", description: "Gap between items" },
+      { name: "align", type: "'start' | 'center' | 'end' | 'stretch'", default: "'stretch'", description: "Alignment" },
+    ],
+    examples: [
+      { id: "vertical", title: "Vertical Stack", code: `<Stack direction="vertical" gap={4}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Stack>` },
+      { id: "horizontal", title: "Horizontal Stack", code: `<Stack direction="horizontal" gap={4}>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</Stack>` },
+    ],
+    relatedComponents: ["grid", "container", "separator"],
+  },
+
+  splitter: {
+    name: "Splitter",
+    slug: "splitter",
+    description: "Resizable panel layouts for split-view interfaces. Allows users to adjust panel sizes by dragging.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/splitter",
+    installation: "npx shadcn add @vut/design-system/splitter",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "direction", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Split direction" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<SplitterPanelGroup direction="horizontal">
+  <SplitterPanel initialSize={30}>
+    <div>Left Panel</div>
+  </SplitterPanel>
+  <SplitterHandle />
+  <SplitterPanel initialSize={70}>
+    <div>Right Panel</div>
+  </SplitterPanel>
+</SplitterPanelGroup>` },
+    ],
+    relatedComponents: ["resizable", "grid", "stack"],
+  },
+
   breadcrumb: {
     name: "Breadcrumb",
     slug: "breadcrumb",
@@ -775,6 +876,718 @@ export const componentRegistry: Record<string, ComponentMeta> = {
 </Breadcrumb>` },
     ],
     relatedComponents: ["separator", "link"],
+  },
+
+  alertDialog: {
+    name: "Alert Dialog",
+    slug: "alert-dialog",
+    description: "A modal dialog that interrupts the user to confirm an action. Used for destructive actions and critical confirmations.",
+    category: "overlays",
+    importPath: "@/registry/vut/ui/alert-dialog",
+    installation: "npx shadcn add @vut/design-system/alert-dialog",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the dialog is open" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when open state changes" },
+      { name: "size", type: "'default' | 'sm'", default: "'default'", description: "The size of the dialog" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="destructive">Delete Account</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone. This will permanently delete your account.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>` },
+    ],
+    relatedComponents: ["dialog", "confirm-dialog"],
+  },
+
+  aspectRatio: {
+    name: "Aspect Ratio",
+    slug: "aspect-ratio",
+    description: "A container component that maintains a specific aspect ratio for its content. Useful for responsive images and videos.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/aspect-ratio",
+    installation: "npx shadcn add @vut/design-system/aspect-ratio",
+    props: [
+      { name: "ratio", type: "number", description: "The aspect ratio to maintain (width/height)" },
+    ],
+    examples: [
+      { id: "default", title: "16:9", code: `<AspectRatio ratio={16/9}>
+  <img src="..." alt="16:9 aspect ratio" />
+</AspectRatio>` },
+      { id: "square", title: "Square (1:1)", code: `<AspectRatio ratio={1}>
+  <img src="..." alt="1:1 aspect ratio" />
+</AspectRatio>` },
+    ],
+    relatedComponents: ["image", "card"],
+  },
+
+  buttonGroup: {
+    name: "Button Group",
+    slug: "button-group",
+    description: "A group of buttons that share styling and can be oriented horizontally or vertically.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/button-group",
+    installation: "npx shadcn add @vut/design-system/button-group",
+    dependencies: ["class-variance-authority", "@base-ui/react"],
+    props: [
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "The orientation of the button group" },
+    ],
+    variants: ["horizontal", "vertical"],
+    examples: [
+      { id: "horizontal", title: "Horizontal", code: `<ButtonGroup orientation="horizontal">
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
+</ButtonGroup>` },
+      { id: "vertical", title: "Vertical", code: `<ButtonGroup orientation="vertical">
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
+</ButtonGroup>` },
+    ],
+    relatedComponents: ["button", "separator"],
+  },
+
+  calendar: {
+    name: "Calendar",
+    slug: "calendar",
+    description: "A date picker component for selecting dates from a calendar view. Supports range selection and multiple locales.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/calendar",
+    installation: "npx shadcn add @vut/design-system/calendar",
+    dependencies: ["react-day-picker"],
+    props: [
+      { name: "mode", type: "'single' | 'multiple' | 'range'", description: "The selection mode" },
+      { name: "selected", type: "Date | Date[] | DateRange", description: "The selected date(s)" },
+      { name: "onSelect", type: "(date: Date | Date[] | DateRange) => void", description: "Callback when date is selected" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Calendar mode="single" onSelect={date => console.log(date)} />` },
+      { id: "range", title: "Range Selection", code: `<Calendar mode="range" onSelect={range => console.log(range)} />` },
+    ],
+    relatedComponents: ["date-picker", "input"],
+  },
+
+  carousel: {
+    name: "Carousel",
+    slug: "carousel",
+    description: "A scrollable carousel component for displaying a series of content. Supports autoplay, loops, and navigation controls.",
+    category: "data-display",
+    importPath: "@/registry/vut/ui/carousel",
+    installation: "npx shadcn add @vut/design-system/carousel",
+    dependencies: ["embla-carousel-react"],
+    props: [
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "The carousel orientation" },
+      { name: "opts", type: "object", description: "Embla carousel options" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Carousel>
+  <CarouselContent>
+    <CarouselItem>Slide 1</CarouselItem>
+    <CarouselItem>Slide 2</CarouselItem>
+    <CarouselItem>Slide 3</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>` },
+    ],
+    relatedComponents: ["slider", "tabs"],
+  },
+
+  chart: {
+    name: "Chart",
+    slug: "chart",
+    description: "A chart component wrapper using Recharts for data visualization. Supports line, bar, area, and pie charts.",
+    category: "data-display",
+    importPath: "@/registry/vut/ui/chart",
+    installation: "npx shadcn add @vut/design-system/chart",
+    dependencies: ["recharts"],
+    props: [
+      { name: "config", type: "ChartConfig", description: "Configuration for chart colors and labels" },
+    ],
+    examples: [
+      { id: "line", title: "Line Chart", code: `<ChartContainer config={chartConfig}>
+  <LineChart data={data}>
+    <Line dataKey="value" />
+  </LineChart>
+</ChartContainer>` },
+    ],
+    relatedComponents: ["table", "badge"],
+  },
+
+  collapsible: {
+    name: "Collapsible",
+    slug: "collapsible",
+    description: "A component that can expand or collapse to reveal or hide content.",
+    category: "navigation",
+    importPath: "@/registry/vut/ui/collapsible",
+    installation: "npx shadcn add @vut/design-system/collapsible",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the collapsible is open" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when open state changes" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Collapsible open={isOpen} onOpenChange={setIsOpen}>
+  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+  <CollapsibleContent>
+    <p>Hidden content</p>
+  </CollapsibleContent>
+</Collapsible>` },
+    ],
+    relatedComponents: ["accordion", "accordion"],
+  },
+
+  combobox: {
+    name: "Combobox",
+    slug: "combobox",
+    description: "A dropdown component with search and multi-select capabilities. Features chip display for selected items.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/combobox",
+    installation: "npx shadcn add @vut/design-system/combobox",
+    dependencies: ["@base-ui/react", "input-group"],
+    props: [
+      { name: "value", type: "string | string[]", description: "The selected value(s)" },
+      { name: "onValueChange", type: "(value: string | string[]) => void", description: "Callback when value changes" },
+      { name: "multiple", type: "boolean", default: "false", description: "Allow multiple selections" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Combobox>
+  <ComboboxTrigger>
+    <ComboboxInput placeholder="Select..." />
+  </ComboboxTrigger>
+  <ComboboxContent>
+    <ComboboxItem value="apple">Apple</ComboboxItem>
+    <ComboboxItem value="banana">Banana</ComboboxItem>
+  </ComboboxContent>
+</Combobox>` },
+    ],
+    relatedComponents: ["select", "input-group"],
+  },
+
+  command: {
+    name: "Command",
+    slug: "command",
+    description: "A command palette component for searching and executing commands. Features keyboard navigation and grouping.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/command",
+    installation: "npx shadcn add @vut/design-system/command",
+    dependencies: ["cmdk", "input-group", "dialog"],
+    props: [
+      { name: "value", type: "string", description: "The current search value" },
+      { name: "onValueChange", type: "(value: string) => void", description: "Callback when value changes" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Command>
+  <CommandInput placeholder="Search..." />
+  <CommandList>
+    <CommandGroup heading="Actions">
+      <CommandItem>New File</CommandItem>
+      <CommandItem>Open File</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>` },
+    ],
+    relatedComponents: ["dialog", "input-group"],
+  },
+
+  contextMenu: {
+    name: "Context Menu",
+    slug: "context-menu",
+    description: "A menu that appears on right-click. Used for contextual actions and options.",
+    category: "overlays",
+    importPath: "@/registry/vut/ui/context-menu",
+    installation: "npx shadcn add @vut/design-system/context-menu",
+    dependencies: ["@base-ui/react"],
+    props: [],
+    examples: [
+      { id: "default", title: "Default", code: `<ContextMenu>
+  <ContextMenuTrigger>Right click me</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Settings</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>` },
+    ],
+    relatedComponents: ["dropdown-menu", "menu"],
+  },
+
+  direction: {
+    name: "Direction",
+    slug: "direction",
+    description: "A context provider for managing text direction (LTR/RTL) in components.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/direction",
+    installation: "npx shadcn add @vut/design-system/direction",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "direction", type: "'ltr' | 'rtl'", default: "'ltr'", description: "The text direction" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<DirectionProvider direction="ltr">
+  <App />
+</DirectionProvider>` },
+    ],
+    relatedComponents: [],
+  },
+
+  drawer: {
+    name: "Drawer",
+    slug: "drawer",
+    description: "A slide-out panel that can appear from any edge of the screen. Used for navigation and detailed content.",
+    category: "overlays",
+    importPath: "@/registry/vut/ui/drawer",
+    installation: "npx shadcn add @vut/design-system/drawer",
+    dependencies: ["vaul"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the drawer is open" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when open state changes" },
+      { name: "direction", type: "'top' | 'bottom' | 'left' | 'right'", default: "'right'", description: "The drawer slide direction" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Drawer open={isOpen} onOpenChange={setIsOpen}>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Drawer Title</DrawerTitle>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Submit</Button>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>` },
+    ],
+    relatedComponents: ["sheet", "dialog"],
+  },
+
+  empty: {
+    name: "Empty",
+    slug: "empty",
+    description: "A placeholder component for displaying when no content is available. Features icon, title, and description slots.",
+    category: "feedback",
+    importPath: "@/registry/vut/ui/empty",
+    installation: "npx shadcn add @vut/design-system/empty",
+    props: [],
+    examples: [
+      { id: "default", title: "Default", code: `<Empty>
+  <EmptyMedia variant="icon">
+    <InboxIcon />
+  </EmptyMedia>
+  <EmptyTitle>No results found</EmptyTitle>
+  <EmptyDescription>Try adjusting your search</EmptyDescription>
+</Empty>` },
+    ],
+    relatedComponents: ["spinner", "skeleton"],
+  },
+
+  field: {
+    name: "Field",
+    slug: "field",
+    description: "A form field wrapper that provides consistent layout for labels, inputs, descriptions, and error messages.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/field",
+    installation: "npx shadcn add @vut/design-system/field",
+    props: [
+      { name: "orientation", type: "'vertical' | 'horizontal' | 'responsive'", default: "'vertical'", description: "The field layout orientation" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Field orientation="vertical">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" />
+  <FieldDescription>We'll never share your email.</FieldDescription>
+</Field>` },
+    ],
+    relatedComponents: ["input", "label", "form"],
+  },
+
+  hoverCard: {
+    name: "Hover Card",
+    slug: "hover-card",
+    description: "A card that appears on hover to reveal additional information. Used for previews and contextual help.",
+    category: "overlays",
+    importPath: "@/registry/vut/ui/hover-card",
+    installation: "npx shadcn add @vut/design-system/hover-card",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the card is open" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when open state changes" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button variant="link">@username</Button>
+  </HoverCardTrigger>
+  <HoverCardContent>
+    <p>User profile information here</p>
+  </HoverCardContent>
+</HoverCard>` },
+    ],
+    relatedComponents: ["tooltip", "popover"],
+  },
+
+  inputGroup: {
+    name: "Input Group",
+    slug: "input-group",
+    description: "A wrapper for combining inputs with addons like icons, buttons, and text labels.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/input-group",
+    installation: "npx shadcn add @vut/design-system/input-group",
+    props: [],
+    examples: [
+      { id: "default", title: "With Icon", code: `<InputGroup>
+  <InputGroupAddon>@</InputGroupAddon>
+  <InputGroupInput placeholder="username" />
+  <InputGroupAddon>.com</InputGroupAddon>
+</InputGroup>` },
+      { id: "button", title: "With Button", code: `<InputGroup>
+  <InputGroupInput placeholder="Search" />
+  <InputGroupButton>Search</InputGroupButton>
+</InputGroup>` },
+    ],
+    relatedComponents: ["input", "button"],
+  },
+
+  inputOtp: {
+    name: "Input OTP",
+    slug: "input-otp",
+    description: "A one-time password input component with separate slots for each digit.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/input-otp",
+    installation: "npx shadcn add @vut/design-system/input-otp",
+    dependencies: ["input-otp"],
+    props: [
+      { name: "maxLength", type: "number", default: "6", description: "Maximum number of digits" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<InputOTP maxLength={6}>
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>` },
+    ],
+    relatedComponents: ["input", "pin-input"],
+  },
+
+  item: {
+    name: "Item",
+    slug: "item",
+    description: "A flexible list item component with slots for media, content, and actions. Used in lists and feeds.",
+    category: "data-display",
+    importPath: "@/registry/vut/ui/item",
+    installation: "npx shadcn add @vut/design-system/item",
+    dependencies: ["@base-ui/react", "class-variance-authority"],
+    props: [
+      { name: "variant", type: "'default' | 'outline' | 'muted'", default: "'default'", description: "The visual style" },
+      { name: "size", type: "'default' | 'sm' | 'xs'", default: "'default'", description: "The size of the item" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Item>
+  <ItemMedia variant="image">
+    <img src="..." alt="" />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Title</ItemTitle>
+    <ItemDescription>Description text</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm">Action</Button>
+  </ItemActions>
+</Item>` },
+    ],
+    relatedComponents: ["card", "list"],
+  },
+
+  kbd: {
+    name: "Keyboard Key",
+    slug: "kbd",
+    description: "A component for displaying keyboard keys and shortcuts. Used for documentation and UI hints.",
+    category: "data-display",
+    importPath: "@/registry/vut/ui/kbd",
+    installation: "npx shadcn add @vut/design-system/kbd",
+    props: [],
+    examples: [
+      { id: "default", title: "Single Key", code: `<kbd>Ctrl</kbd>` },
+      { id: "group", title: "Shortcut", code: `<KbdGroup>
+  <kbd>Ctrl</kbd>
+  <kbd>C</kbd>
+</KbdGroup>` },
+    ],
+    relatedComponents: ["button", "tooltip"],
+  },
+
+  logo: {
+    name: "Logo",
+    slug: "logo",
+    description: "A configurable logo component that supports multiple faculties with their specific branding.",
+    category: "data-display",
+    importPath: "@/registry/vut/ui/logo",
+    installation: "npx shadcn add @vut/design-system/logo",
+    props: [
+      { name: "faculty", type: "FacultyId", default: "'vut'", description: "The faculty identifier" },
+      { name: "size", type: "'sm' | 'default' | 'lg'", default: "'default'", description: "The logo size" },
+      { name: "showName", type: "boolean", default: "false", description: "Show faculty name below logo" },
+    ],
+    sizes: ["sm", "default", "lg"],
+    examples: [
+      { id: "default", title: "Default", code: `<Logo />` },
+      { id: "with-name", title: "With Name", code: `<Logo showName />` },
+    ],
+    relatedComponents: ["header", "footer"],
+  },
+
+  menubar: {
+    name: "Menu Bar",
+    slug: "menubar",
+    description: "A horizontal menu bar component for desktop applications. Supports nested menus and keyboard navigation.",
+    category: "navigation",
+    importPath: "@/registry/vut/ui/menubar",
+    installation: "npx shadcn add @vut/design-system/menubar",
+    dependencies: ["@base-ui/react", "dropdown-menu"],
+    props: [],
+    examples: [
+      { id: "default", title: "Default", code: `<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New</MenubarItem>
+      <MenubarItem>Open</MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>Exit</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>` },
+    ],
+    relatedComponents: ["dropdown-menu", "context-menu"],
+  },
+
+  nativeSelect: {
+    name: "Native Select",
+    slug: "native-select",
+    description: "A native HTML select element wrapper with consistent styling across browsers.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/native-select",
+    installation: "npx shadcn add @vut/design-system/native-select",
+    props: [
+      { name: "size", type: "'sm' | 'default'", default: "'default'", description: "The size of the select" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<NativeSelect>
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+</NativeSelect>` },
+    ],
+    relatedComponents: ["select", "input"],
+  },
+
+  navigationMenu: {
+    name: "Navigation Menu",
+    slug: "navigation-menu",
+    description: "A comprehensive navigation component with dropdown menus and animated transitions.",
+    category: "navigation",
+    importPath: "@/registry/vut/ui/navigation-menu",
+    installation: "npx shadcn add @vut/design-system/navigation-menu",
+    dependencies: ["@base-ui/react", "class-variance-authority"],
+    props: [
+      { name: "align", type: "'start' | 'center' | 'end'", default: "'start'", description: "Menu alignment" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink>Link</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>` },
+    ],
+    relatedComponents: ["menubar", "tabs"],
+  },
+
+  resizable: {
+    name: "Resizable",
+    slug: "resizable",
+    description: "A panel component that can be resized by dragging handles. Used for split views and adjustable layouts.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/resizable",
+    installation: "npx shadcn add @vut/design-system/resizable",
+    dependencies: ["react-resizable-panels"],
+    props: [],
+    examples: [
+      { id: "default", title: "Default", code: `<ResizablePanelGroup direction="horizontal">
+  <ResizablePanel initialSize={20}>
+    <div>Sidebar</div>
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel initialSize={80}>
+    <div>Content</div>
+  </ResizablePanel>
+</ResizablePanelGroup>` },
+    ],
+    relatedComponents: ["split-pane", "panel"],
+  },
+
+  scrollArea: {
+    name: "Scroll Area",
+    slug: "scroll-area",
+    description: "A container with custom scrollbar styling. Provides a consistent scroll experience across browsers.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/scroll-area",
+    installation: "npx shadcn add @vut/design-system/scroll-area",
+    dependencies: ["@base-ui/react"],
+    props: [],
+    examples: [
+      { id: "default", title: "Default", code: `<ScrollArea className="h-[200px]">
+  <div>Long content...</div>
+</ScrollArea>` },
+    ],
+    relatedComponents: ["card", "dialog"],
+  },
+
+  sheet: {
+    name: "Sheet",
+    slug: "sheet",
+    description: "A slide-out panel that appears from the side of the screen. Used for mobile navigation and forms.",
+    category: "overlays",
+    importPath: "@/registry/vut/ui/sheet",
+    installation: "npx shadcn add @vut/design-system/sheet",
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the sheet is open" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback when open state changes" },
+      { name: "side", type: "'top' | 'right' | 'bottom' | 'left'", default: "'right'", description: "The sheet position" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<Sheet>
+  <SheetTrigger>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Sheet Title</SheetTitle>
+      <SheetDescription>Description</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>` },
+    ],
+    relatedComponents: ["drawer", "dialog"],
+  },
+
+  sidebar: {
+    name: "Sidebar",
+    slug: "sidebar",
+    description: "A collapsible sidebar navigation component with mobile support and state persistence.",
+    category: "layout",
+    importPath: "@/registry/vut/ui/sidebar",
+    installation: "npx shadcn add @vut/design-system/sidebar",
+    dependencies: ["@base-ui/react", "class-variance-authority", "sheet"],
+    props: [
+      { name: "side", type: "'left' | 'right'", default: "'left'", description: "Sidebar position" },
+      { name: "variant", type: "'sidebar' | 'floating' | 'inset'", default: "'sidebar'", description: "Visual variant" },
+      { name: "collapsible", type: "'offcanvas' | 'icon' | 'none'", default: "'offcanvas'", description: "Collapsible behavior" },
+    ],
+    examples: [
+      { id: "default", title: "Default", code: `<SidebarProvider>
+  <Sidebar>
+    <SidebarHeader>Title</SidebarHeader>
+    <SidebarContent>
+      <SidebarMenu>
+        <SidebarMenuItem>Link</SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarContent>
+  </Sidebar>
+</SidebarProvider>` },
+    ],
+    relatedComponents: ["navigation-menu", "sheet"],
+  },
+
+  sonner: {
+    name: "Sonner (Toast)",
+    slug: "sonner",
+    description: "A toast notification component for displaying transient messages. Features various types and auto-dismiss.",
+    category: "feedback",
+    importPath: "@/registry/vut/ui/sonner",
+    installation: "npx shadcn add @vut/design-system/sonner",
+    dependencies: ["sonner", "next-themes"],
+    props: [],
+    examples: [
+      { id: "default", title: "Basic Toast", code: `<Toaster />
+<button onClick={() => toast("Event created")}>
+  Show Toast
+</button>` },
+      { id: "types", title: "Types", code: `<>
+  <toast.success("Success!") />
+  <toast.error("Error!") />
+  <toast.warning("Warning!") />
+  <toast.info("Info!") />
+</>` },
+    ],
+    relatedComponents: ["alert", "toast"],
+  },
+
+  toggle: {
+    name: "Toggle",
+    slug: "toggle",
+    description: "A two-state button component that can be pressed or unpressed. Used for boolean settings.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/toggle",
+    installation: "npx shadcn add @vut/design-system/toggle",
+    dependencies: ["@base-ui/react", "class-variance-authority"],
+    props: [
+      { name: "pressed", type: "boolean", description: "Whether the toggle is pressed" },
+      { name: "onPressedChange", type: "(pressed: boolean) => void", description: "Callback when pressed state changes" },
+      { name: "variant", type: "'default' | 'outline'", default: "'default'", description: "The visual style" },
+      { name: "size", type: "'default' | 'sm' | 'lg'", default: "'default'", description: "The size" },
+    ],
+    variants: ["default", "outline"],
+    sizes: ["default", "sm", "lg"],
+    examples: [
+      { id: "default", title: "Default", code: `<Toggle>Bold</Toggle>` },
+      { id: "outline", title: "Outline", code: `<Toggle variant="outline">Italic</Toggle>` },
+    ],
+    relatedComponents: ["toggle-group", "switch"],
+  },
+
+  toggleGroup: {
+    name: "Toggle Group",
+    slug: "toggle-group",
+    description: "A group of toggle buttons where only one (or none) can be selected. Used for exclusive options.",
+    category: "forms",
+    importPath: "@/registry/vut/ui/toggle-group",
+    installation: "npx shadcn add @vut/design-system/toggle-group",
+    dependencies: ["@base-ui/react", "toggle"],
+    props: [
+      { name: "value", type: "string", description: "The selected value" },
+      { name: "onValueChange", type: "(value: string) => void", description: "Callback when value changes" },
+      { name: "type", type: "'single' | 'multiple'", default: "'single'", description: "Selection type" },
+    ],
+    examples: [
+      { id: "single", title: "Single Select", code: `<ToggleGroup type="single" value={alignment} onValueChange={setAlignment}>
+  <ToggleGroupItem value="left">Left</ToggleGroupItem>
+  <ToggleGroupItem value="center">Center</ToggleGroupItem>
+  <ToggleGroupItem value="right">Right</ToggleGroupItem>
+</ToggleGroup>` },
+    ],
+    relatedComponents: ["toggle", "button-group"],
   },
 }
 

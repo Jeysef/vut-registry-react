@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-usi",
-  "type": "registry:theme",
   "title": "ÚSI Theme",
   "description": "Institute of Forensic Engineering color theme (dark purple #201547)",
   "files": [
@@ -10,5 +9,6 @@
       "content": "export const theme = {\n  name: \"theme-usi\",\n  cssVars: {\n    light: {\n      primary: \"#201547\",\n      ring: \"#201547\",\n    },\n    dark: {\n      primary: \"#201547\",\n      ring: \"#201547\",\n    },\n  },\n}\n\nexport default theme\n",
       "type": "registry:theme"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }

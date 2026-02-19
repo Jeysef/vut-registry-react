@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-fp",
-  "type": "registry:theme",
   "title": "FP Theme",
   "description": "Faculty of Business and Management color theme (purple #8246AF)",
   "files": [
@@ -10,5 +9,6 @@
       "content": "export const theme = {\n  name: \"theme-fp\",\n  cssVars: {\n    light: {\n      primary: \"#8246AF\",\n      ring: \"#8246AF\",\n    },\n    dark: {\n      primary: \"#8246AF\",\n      ring: \"#8246AF\",\n    },\n  },\n}\n\nexport default theme\n",
       "type": "registry:theme"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }

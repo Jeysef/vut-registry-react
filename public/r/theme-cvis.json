@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-cvis",
-  "type": "registry:theme",
   "title": "CVIS Theme",
   "description": "Centre for Scientific Information color theme (grey #898D8D)",
   "files": [
@@ -10,5 +9,6 @@
       "content": "export const theme = {\n  name: \"theme-cvis\",\n  cssVars: {\n    light: {\n      primary: \"#898D8D\",\n      ring: \"#898D8D\",\n    },\n    dark: {\n      primary: \"#A3A3A3\",\n      ring: \"#A3A3A3\",\n    },\n  },\n}\n\nexport default theme\n",
       "type": "registry:theme"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }
